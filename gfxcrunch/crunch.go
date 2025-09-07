@@ -6,33 +6,21 @@ import (
 	"image"
 	"image/color"
 	"io"
-	"os"
-	"strings"
-
-	_ "image/png"
 
 	_ "image/gif"
+	_ "image/png"
 )
 
 var ErrImgNotDivisble = errors.New("image size not divisible by 8")
 
 func crunch(inputPath, outputPath string) error {
-	inputFile, err := os.Open(inputPath)
+	inputFile, err := openInputFile(inputPath)
 	if err != nil {
 		return err
 	}
 	defer inputFile.Close()
 
-	if outputPath == "" {
-		dotIndex := strings.LastIndex(inputPath, ".")
-		if dotIndex >= 0 {
-			outputPath = inputPath[:dotIndex] + ".bin"
-		} else {
-			outputPath = inputPath + ".bin"
-		}
-	}
-
-	outputFile, err := os.Create(outputPath)
+	outputFile, err := openOutputFile(outputPath, inputPath, ".bin")
 	if err != nil {
 		return err
 	}

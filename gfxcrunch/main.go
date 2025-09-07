@@ -9,8 +9,8 @@ import (
 
 type GFXChrunch struct {
 	Output   string `short:"o" help:"File to write to."`
-	Uncrunch bool   `short:"u" help:"Uncrunch the file instead of crunching it."`
 	Verbose  bool   `short:"v" help:"Print additional information to stderr."`
+	Uncrunch bool   `short:"u" help:"Uncrunch the tiles instead of crunching it."`
 
 	File string `arg:"" help:"File to crunch/uncrunch"`
 }
@@ -36,5 +36,9 @@ func vprintf(format string, args ...any) {
 		return
 	}
 
-	fmt.Fprintf(os.Stderr, format, args...)
+	fmt.Fprintf(os.Stderr, format+"\n", args...)
+}
+
+func wprintf(format string, args ...any) {
+	fmt.Fprintf(os.Stderr, "warning: "+format+"\n", args...)
 }
